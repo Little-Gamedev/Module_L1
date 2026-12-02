@@ -1,5 +1,6 @@
 ﻿using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore;
 using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
+using Assets._Project.Develop.Runtime.Utilities.Conditions;
 using Assets._Project.Develop.Runtime.Utilities.Reactive;
 using UnityEngine;
 
@@ -9,7 +10,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.MovementFeature
     {
         private ReactiveVariable<Vector3> _moveDirection;
         private ReactiveVariable<float> _moveSpeed;
-        private ReactiveVariable<bool> _isDead;
+
+        private ICompositeCondition _canMove;
 
         private Rigidbody _rigidbody;
 
@@ -17,14 +19,15 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.MovementFeature
         {
             _moveDirection = entity.MoveDirection;
             _moveSpeed = entity.MoveSpeed;
-            _isDead = entity.IsDead;
+
+            _canMove = entity.CanMove;
 
             _rigidbody = entity.Rigidbody;
         }
 
         public void OnUpdate(float deltaTime)
         {
-            if (_isDead.Value)
+            if (_canMove.Evaluate() == false)
             {
                 _rigidbody.linearVelocity = Vector3.zero;
                 return;

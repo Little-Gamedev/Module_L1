@@ -17,4 +17,36 @@ namespace Assets._Project.Develop.Runtime.Utilities.Reactive
 
         public void Invoke(T arg1, K arg2) => _action?.Invoke(arg1, arg2);
     }
+
+    public class Subscriber : IDisposable
+    {
+        private Action _action;
+        private Action<Subscriber> _onDispose;
+
+        public Subscriber(Action action, Action<Subscriber> onDispose)
+        {
+            _action = action;
+            _onDispose = onDispose;
+        }
+
+        public void Dispose() => _onDispose?.Invoke(this);
+
+        public void Invoke() => _action?.Invoke();
+    }
+
+    public class Subscriber<T> : IDisposable
+    {
+        private Action<T> _action;
+        private Action<Subscriber<T>> _onDispose;
+
+        public Subscriber(Action<T> action, Action<Subscriber<T>> onDispose)
+        {
+            _action = action;
+            _onDispose = onDispose;
+        }
+
+        public void Dispose() => _onDispose?.Invoke(this);
+
+        public void Invoke(T arg1) => _action?.Invoke(arg1);
+    }
 }

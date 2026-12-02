@@ -9,7 +9,6 @@ namespace Assets._Project.Develop.Runtime.Gameplay
         private EntitiesFactory _entitiesFactory;
 
         private Entity _ghost;
-        private Entity _characterControllerCharacter;
 
         public void Initialize(DIContainer container)
         {
@@ -18,34 +17,23 @@ namespace Assets._Project.Develop.Runtime.Gameplay
 
         public void Run()
         {
-            _ghost = _entitiesFactory.CreateGhost(
-                new Vector3(-2, 0, 0));
-
-            _characterControllerCharacter =
-                _entitiesFactory.CreateCharacterControllerCharacter(
-                    new Vector3(2, 0, 0));
+            _ghost = _entitiesFactory.CreateGhost(new Vector3(-2, 0, 0));
         }
 
         public void UpdateInput()
         {
+            if (Input.GetKeyDown(KeyCode.Space))
+                _ghost.TakeDamageRequest.Invoke(50);
+
+            if (_ghost.IsDead.Value)
+                return;
+
             Vector3 input = new Vector3(
                 Input.GetAxisRaw("Horizontal"),
                 0,
                 Input.GetAxisRaw("Vertical"));
 
-            SetDirectionFor(_characterControllerCharacter, input);
-
-            if (_ghost.IsDead.Value)
-                return;
-
             SetDirectionFor(_ghost, input);
-
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                _ghost.CurrentHealth.Value -= 50;
-
-                Debug.Log(_ghost.CurrentHealth.Value);
-            }
         }
 
         private void SetDirectionFor(Entity entity, Vector3 direction)

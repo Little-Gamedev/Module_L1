@@ -1,5 +1,6 @@
 ﻿using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore;
 using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
+using Assets._Project.Develop.Runtime.Utilities.Conditions;
 using Assets._Project.Develop.Runtime.Utilities.Reactive;
 using UnityEngine;
 
@@ -9,7 +10,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.RotationFeature
     {
         private ReactiveVariable<Vector3> _rotationDirection;
         private ReactiveVariable<float> _rotationSpeed;
-        private ReactiveVariable<bool> _isDead;
+
+        private ICompositeCondition _canRotate;
 
         private Rigidbody _rigidbody;
 
@@ -17,14 +19,15 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.RotationFeature
         {
             _rotationDirection = entity.RotationDirection;
             _rotationSpeed = entity.RotationSpeed;
-            _isDead = entity.IsDead;
+
+            _canRotate = entity.CanRotate;
 
             _rigidbody = entity.Rigidbody;
         }
 
         public void OnUpdate(float deltaTime)
         {
-            if (_isDead.Value)
+            if (_canRotate.Evaluate() == false)
                 return;
 
             if (_rotationDirection.Value == Vector3.zero)
