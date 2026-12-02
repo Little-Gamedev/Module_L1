@@ -33,8 +33,12 @@ namespace Assets._Project.Develop.Runtime.Infrastructure.EntryPoint
         private IEnumerator Initialize(DIContainer container)
         {
             ILoadingScreen loadingScreen = container.Resolve<ILoadingScreen>();
-            SceneSwitcherService sceneSwitcherService = container.Resolve<SceneSwitcherService>();
-            PlayerDataProvider playerDataProvider = container.Resolve<PlayerDataProvider>();
+
+            SceneSwitcherService sceneSwitcherService =
+                container.Resolve<SceneSwitcherService>();
+
+            PlayerDataProvider playerDataProvider =
+                container.Resolve<PlayerDataProvider>();
 
             loadingScreen.Show();
 
@@ -42,7 +46,8 @@ namespace Assets._Project.Develop.Runtime.Infrastructure.EntryPoint
 
             bool isPlayerDataSaveExists = false;
 
-            yield return playerDataProvider.Exists(result => isPlayerDataSaveExists = result);
+            yield return playerDataProvider.Exists(
+                result => isPlayerDataSaveExists = result);
 
             if (isPlayerDataSaveExists)
                 yield return playerDataProvider.Load();
@@ -51,7 +56,7 @@ namespace Assets._Project.Develop.Runtime.Infrastructure.EntryPoint
 
             loadingScreen.Hide();
 
-            yield return sceneSwitcherService.ProcessSwitchTo(Scenes.MainMenu);
+            yield return sceneSwitcherService.ProcessSwitchTo(Scenes.Gameplay);
         }
     }
 }

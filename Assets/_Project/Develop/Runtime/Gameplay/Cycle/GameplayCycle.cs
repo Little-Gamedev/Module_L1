@@ -66,7 +66,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Cycle
             if (_isWin)
                 SwitchTo(Scenes.MainMenu);
             else
-                SwitchTo(Scenes.Gameplay, _inputArgs);
+                SwitchTo(Scenes.SequenceGameplay, _inputArgs);
         }
 
         public void Dispose()

@@ -1,43 +1,42 @@
-﻿
-using Assets._Project.Develop.Runtime.Gameplay.Cycle;
+﻿using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore;
 using Assets._Project.Develop.Runtime.Infrastructure;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Utilities.SceneManagement;
-using System;
 using System.Collections;
+using UnityEngine;
 
 namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
 {
     public class GameplayBootstrap : SceneBootstrap
     {
+        [SerializeField] private GameplayController _gameplayController;
+
         private DIContainer _container;
-        private GameplayInputArgs _inputArgs;
-        private GameplayCycle _gameplayCycle;
+        private EntitiesLifeContext _entitiesLifeContext;
 
         private bool _isRunning;
 
-        public override void ProcessRegistrations(DIContainer container, IInputSceneArgs sceneArgs = null)
+        public override void ProcessRegistrations(
+            DIContainer container,
+            IInputSceneArgs sceneArgs = null)
         {
             _container = container;
 
-            if (sceneArgs is not GameplayInputArgs gameplayInputArgs)
-                throw new ArgumentException($"{nameof(sceneArgs)} не подходит к типу {typeof(GameplayInputArgs)}");
-
-            _inputArgs = gameplayInputArgs;
-
-            GameplayContextRegistrations.Process(_container, _inputArgs);
+            GameplayContextRegistrations.Process(_container);
         }
 
         public override IEnumerator Initialize()
         {
-            _gameplayCycle = _container.Resolve<GameplayCycle>();
+            _entitiesLifeContext = _container.Resolve<EntitiesLifeContext>();
+
+            _gameplayController.Initialize(_container);
 
             yield break;
         }
 
         public override void Run()
         {
-            _gameplayCycle.Start();
+            _gameplayController.Run();
 
             _isRunning = true;
         }
@@ -47,7 +46,14 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
             if (_isRunning == false)
                 return;
 
-            _gameplayCycle.Update();
+            _gameplayController.UpdateInput();
+
+            _entitiesLifeContext.Update(Time.deltaTime);
+        }
+
+        private void OnDestroy()
+        {
+            _isRunning = false;
         }
     }
 }

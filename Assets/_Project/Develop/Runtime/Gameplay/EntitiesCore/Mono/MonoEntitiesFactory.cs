@@ -1,5 +1,4 @@
-﻿
-using Assets._Project.Develop.Runtime.Infrastructure.DI;
+﻿using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Utilities.AssetsManagement;
 using System;
 using System.Collections.Generic;
@@ -12,15 +11,18 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Mono
     {
         private readonly ResourcesAssetsLoader _resources;
         private readonly EntitiesLifeContext _entitiesLifeContext;
+        private readonly CollidersRegistryService _collidersRegistryService;
 
         private readonly Dictionary<Entity, MonoEntity> _entityToMono = new();
 
         public MonoEntitiesFactory(
             ResourcesAssetsLoader resources,
-            EntitiesLifeContext entitiesLifeContext)
+            EntitiesLifeContext entitiesLifeContext,
+            CollidersRegistryService collidersRegistryService)
         {
             _resources = resources;
             _entitiesLifeContext = entitiesLifeContext;
+            _collidersRegistryService = collidersRegistryService;
         }
 
         public MonoEntity Create(Entity entity, Vector3 position, string path)
@@ -33,7 +35,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Mono
                 Quaternion.identity,
                 null);
 
-            viewInstance.Setup(entity);
+            viewInstance.Initialize(_collidersRegistryService);
+            viewInstance.Link(entity);
 
             _entityToMono.Add(entity, viewInstance);
 
@@ -65,7 +68,6 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Mono
             _entityToMono.Remove(entity);
         }
 
-
         private void CleanupFor(Entity entity)
         {
             MonoEntity monoEntity = _entityToMono[entity];
@@ -77,6 +79,5 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Mono
 
             Object.Destroy(monoEntity.gameObject);
         }
-
     }
 }

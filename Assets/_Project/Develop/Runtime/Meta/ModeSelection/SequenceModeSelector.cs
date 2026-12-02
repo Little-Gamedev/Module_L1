@@ -38,7 +38,9 @@ namespace Assets._Project.Develop.Runtime.Meta.ModeSelection
             _isSelected = true;
 
             _coroutinesPerformer.StartPerform(
-                _sceneSwitcherService.ProcessSwitchTo(Scenes.Gameplay, new GameplayInputArgs(mode)));
+                _sceneSwitcherService.ProcessSwitchTo(
+                    Scenes.SequenceGameplay,
+                    new GameplayInputArgs(mode)));
         }
     }
 }
