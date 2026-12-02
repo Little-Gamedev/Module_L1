@@ -1,7 +1,4 @@
-﻿
-using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore;
-using Assets._Project.Develop.Runtime.Gameplay.Features.MovementFeature;
-using Assets._Project.Develop.Runtime.Gameplay.Features.RotationFeature;
+﻿using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using UnityEngine;
 
@@ -11,7 +8,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay
     {
         private EntitiesFactory _entitiesFactory;
 
-        private Entity _rigidbodyCharacter;
+        private Entity _ghost;
         private Entity _characterControllerCharacter;
 
         public void Initialize(DIContainer container)
@@ -21,11 +18,12 @@ namespace Assets._Project.Develop.Runtime.Gameplay
 
         public void Run()
         {
-            _rigidbodyCharacter = _entitiesFactory.CreateRigidbodyCharacter(
+            _ghost = _entitiesFactory.CreateGhost(
                 new Vector3(-2, 0, 0));
 
-            _characterControllerCharacter = _entitiesFactory.CreateCharacterControllerCharacter(
-                new Vector3(2, 0, 0));
+            _characterControllerCharacter =
+                _entitiesFactory.CreateCharacterControllerCharacter(
+                    new Vector3(2, 0, 0));
         }
 
         public void UpdateInput()
@@ -35,14 +33,22 @@ namespace Assets._Project.Develop.Runtime.Gameplay
                 0,
                 Input.GetAxisRaw("Vertical"));
 
-            SetDirectionFor(_rigidbodyCharacter, input);
+            SetDirectionFor(_ghost, input);
             SetDirectionFor(_characterControllerCharacter, input);
+
+            // Временная проверка здоровья из части 26.
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                _ghost.CurrentHealth.Value -= 50;
+
+                Debug.Log(_ghost.CurrentHealth.Value);
+            }
         }
 
         private void SetDirectionFor(Entity entity, Vector3 direction)
         {
-            entity.GetComponent<MoveDirection>().Value.Value = direction;
-            entity.GetComponent<RotationDirection>().Value.Value = direction;
+            entity.MoveDirection.Value = direction;
+            entity.RotationDirection.Value = direction;
         }
     }
 }

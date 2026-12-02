@@ -16,26 +16,27 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.RotationFeature
 
         public void OnInit(Entity entity)
         {
-            _rotationDirection = entity.GetComponent<RotationDirection>().Value;
-            _rotationSpeed = entity.GetComponent<RotationSpeed>().Value;
-            _rigidbody = entity.GetComponent<RigidbodyComponent>().Value;
+            _rotationDirection = entity.RotationDirection;
+            _rotationSpeed = entity.RotationSpeed;
+            _rigidbody = entity.Rigidbody;
         }
 
         public void OnUpdate(float deltaTime)
         {
-            Vector3 direction = _rotationDirection.Value;
-
-            if (direction.magnitude < 0.05f)
+            if (_rotationDirection.Value == Vector3.zero)
                 return;
 
-            Quaternion lookRotation = Quaternion.LookRotation(direction.normalized);
+            Quaternion lookRotation =
+                Quaternion.LookRotation(_rotationDirection.Value.normalized);
 
             float step = _rotationSpeed.Value * deltaTime;
 
-            _rigidbody.rotation = Quaternion.RotateTowards(
+            Quaternion rotation = Quaternion.RotateTowards(
                 _rigidbody.rotation,
                 lookRotation,
                 step);
+
+            _rigidbody.MoveRotation(rotation);
         }
     }
 }

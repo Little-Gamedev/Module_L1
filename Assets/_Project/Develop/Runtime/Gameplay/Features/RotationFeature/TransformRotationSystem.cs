@@ -16,9 +16,9 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.RotationFeature
 
         public void OnInit(Entity entity)
         {
-            _rotationDirection = entity.GetComponent<RotationDirection>().Value;
-            _rotationSpeed = entity.GetComponent<RotationSpeed>().Value;
-            _transform = entity.GetComponent<TransformComponent>().Value;
+            _rotationDirection = entity.RotationDirection;
+            _rotationSpeed = entity.RotationSpeed;
+            _transform = entity.Transform;
         }
 
         public void OnUpdate(float deltaTime)

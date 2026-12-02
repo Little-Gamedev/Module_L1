@@ -16,9 +16,9 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.MovementFeature
 
         public void OnInit(Entity entity)
         {
-            _moveDirection = entity.GetComponent<MoveDirection>().Value;
-            _moveSpeed = entity.GetComponent<MoveSpeed>().Value;
-            _characterController = entity.GetComponent<CharacterControllerComponent>().Value;
+            _moveDirection = entity.MoveDirection;
+            _moveSpeed = entity.MoveSpeed;
+            _characterController = entity.CharacterController;
         }
 
         public void OnUpdate(float deltaTime)

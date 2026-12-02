@@ -4,6 +4,7 @@ using Assets._Project.Develop.Runtime.Gameplay.Features.MovementFeature;
 using Assets._Project.Develop.Runtime.Gameplay.Features.RotationFeature;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Utilities.Reactive;
+using Assets._Project.Develop.Runtime.Gameplay.Features.LifeCycle;
 using UnityEngine;
 
 namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
@@ -19,6 +20,31 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
             _container = container;
             _entitiesLifeContext = _container.Resolve<EntitiesLifeContext>();
             _monoEntitiesFactory = _container.Resolve<MonoEntitiesFactory>();
+        }
+
+        public Entity CreateGhost(Vector3 position)
+        {
+            Entity entity = CreateEmpty();
+
+            _monoEntitiesFactory.Create(entity, position, "Entities/Ghost");
+
+            entity
+                .AddMoveDirection()
+                .AddMoveSpeed(new ReactiveVariable<float>(10))
+                .AddRotationDirection()
+                .AddRotationSpeed(new ReactiveVariable<float>(900))
+                .AddMaxHealth(new ReactiveVariable<float>(100))
+                .AddCurrentHealth(new ReactiveVariable<float>(100))
+                .AddIsDead();
+
+            entity
+                .AddSystem(new RigidbodyMovementSystem())
+                .AddSystem(new RigidbodyRotationSystem())
+                .AddSystem(new DeathSystem());
+
+            _entitiesLifeContext.Add(entity);
+
+            return entity;
         }
 
         public Entity CreateRigidbodyCharacter(Vector3 position)
@@ -54,10 +80,10 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
             _monoEntitiesFactory.Create(entity, position, path);
 
             entity
-                .AddComponent(new MoveDirection() { Value = new ReactiveVariable<Vector3>(Vector3.zero) })
-                .AddComponent(new MoveSpeed() { Value = new ReactiveVariable<float>(10) })
-                .AddComponent(new RotationDirection() { Value = new ReactiveVariable<Vector3>(Vector3.zero) })
-                .AddComponent(new RotationSpeed() { Value = new ReactiveVariable<float>(360) });
+                .AddMoveDirection()
+                .AddMoveSpeed(new ReactiveVariable<float>(10))
+                .AddRotationDirection()
+                .AddRotationSpeed(new ReactiveVariable<float>(360));
 
             return entity;
         }

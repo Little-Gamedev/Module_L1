@@ -8,10 +8,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Common
     {
         public override void Register(Entity entity)
         {
-            entity.AddComponent(new TransformComponent()
-            {
-                Value = transform
-            });
+            entity.AddTransform(transform);
         }
     }
 }
