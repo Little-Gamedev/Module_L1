@@ -17,7 +17,11 @@ namespace Assets._Project.Develop.Runtime.Gameplay
 
         public void Run()
         {
-            _ghost = _entitiesFactory.CreateGhost(new Vector3(-2, 0, 0));
+            Vector3 ghostPosition = new Vector3(-2, 0, 0);
+
+            _ghost = _entitiesFactory.CreateGhost(ghostPosition);
+
+            _entitiesFactory.CreateGhost(ghostPosition + Vector3.forward * 5);
         }
 
         public void UpdateInput()
