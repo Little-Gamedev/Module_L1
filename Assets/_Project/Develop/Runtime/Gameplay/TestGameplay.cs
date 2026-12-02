@@ -33,10 +33,13 @@ namespace Assets._Project.Develop.Runtime.Gameplay
                 0,
                 Input.GetAxisRaw("Vertical"));
 
-            SetDirectionFor(_ghost, input);
             SetDirectionFor(_characterControllerCharacter, input);
 
-            // Временная проверка здоровья из части 26.
+            if (_ghost.IsDead.Value)
+                return;
+
+            SetDirectionFor(_ghost, input);
+
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 _ghost.CurrentHealth.Value -= 50;
