@@ -49,7 +49,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
                 .AddCurrentEnergy(new ReactiveVariable<float>(100))
                 .AddEnergyRecoveryInterval(new ReactiveVariable<float>(2))
                 .AddEnergyRecoveryCurrentTime()
-                .AddTeleportRadius(new ReactiveVariable<float>(5))
+                .AddTeleportRadius(new ReactiveVariable<float>(0.5f))
                 .AddTeleportEnergyCost(new ReactiveVariable<float>(25))
                 .AddTeleportDamage(new ReactiveVariable<float>(50))
                 .AddTeleportDamageRadius(new ReactiveVariable<float>(3))
