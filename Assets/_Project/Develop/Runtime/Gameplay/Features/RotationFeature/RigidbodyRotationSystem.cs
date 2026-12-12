@@ -6,7 +6,9 @@ using UnityEngine;
 
 namespace Assets._Project.Develop.Runtime.Gameplay.Features.RotationFeature
 {
-    public class RigidbodyRotationSystem : IInitializableSystem, IUpdatableSystem
+    public class RigidbodyRotationSystem :
+        IInitializableSystem,
+        IUpdatableSystem
     {
         private ReactiveVariable<Vector3> _rotationDirection;
         private ReactiveVariable<float> _rotationSpeed;
@@ -23,6 +25,12 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.RotationFeature
             _canRotate = entity.CanRotate;
 
             _rigidbody = entity.Rigidbody;
+
+            if (_rotationDirection.Value != Vector3.zero)
+            {
+                _rigidbody.transform.rotation = Quaternion.LookRotation(
+                    _rotationDirection.Value.normalized);
+            }
         }
 
         public void OnUpdate(float deltaTime)

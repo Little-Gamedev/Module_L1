@@ -11,6 +11,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
 
         private readonly List<Entity> _entities = new();
         private readonly List<Entity> _releaseRequests = new();
+        public IReadOnlyList<Entity> Entities => _entities;
 
         public void Add(Entity entity)
         {
@@ -40,6 +41,22 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
         public void Release(Entity entity)
         {
             _releaseRequests.Add(entity);
+        }
+
+        public void ReleaseAll()
+        {
+            for (int i = _entities.Count - 1; i >= 0; i--)
+            {
+                Entity entity = _entities[i];
+
+                _entities.RemoveAt(i);
+
+                entity.Dispose();
+
+                Released?.Invoke(entity);
+            }
+
+            _releaseRequests.Clear();
         }
 
         public void Dispose()

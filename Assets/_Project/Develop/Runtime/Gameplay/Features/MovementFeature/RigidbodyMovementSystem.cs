@@ -10,6 +10,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.MovementFeature
     {
         private ReactiveVariable<Vector3> _moveDirection;
         private ReactiveVariable<float> _moveSpeed;
+        private ReactiveVariable<bool> _isMoving;
 
         private ICompositeCondition _canMove;
 
@@ -19,6 +20,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.MovementFeature
         {
             _moveDirection = entity.MoveDirection;
             _moveSpeed = entity.MoveSpeed;
+            _isMoving = entity.IsMoving;
 
             _canMove = entity.CanMove;
 
@@ -29,11 +31,16 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.MovementFeature
         {
             if (_canMove.Evaluate() == false)
             {
+                _isMoving.Value = false;
                 _rigidbody.linearVelocity = Vector3.zero;
+
                 return;
             }
 
-            Vector3 velocity = _moveDirection.Value.normalized * _moveSpeed.Value;
+            Vector3 velocity =
+                _moveDirection.Value.normalized * _moveSpeed.Value;
+
+            _isMoving.Value = velocity.magnitude > 0;
 
             _rigidbody.linearVelocity = velocity;
         }
