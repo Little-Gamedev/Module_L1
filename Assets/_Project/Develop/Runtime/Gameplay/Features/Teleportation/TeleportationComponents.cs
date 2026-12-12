@@ -39,4 +39,9 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.Teleportation
     {
         public ICompositeCondition Value;
     }
+
+    public class TeleportOffset : IEntityComponent
+    {
+        public ReactiveVariable<Vector3> Value;
+    }
 }

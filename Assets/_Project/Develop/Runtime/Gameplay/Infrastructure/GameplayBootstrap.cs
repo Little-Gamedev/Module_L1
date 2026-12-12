@@ -1,4 +1,5 @@
 ﻿using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore;
+using Assets._Project.Develop.Runtime.Gameplay.Features.AI;
 using Assets._Project.Develop.Runtime.Infrastructure;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Utilities.SceneManagement;
@@ -13,6 +14,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
 
         private DIContainer _container;
         private EntitiesLifeContext _entitiesLifeContext;
+        private AIBrainsContext _brainsContext;
 
         private bool _isRunning;
 
@@ -28,6 +30,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
         public override IEnumerator Initialize()
         {
             _entitiesLifeContext = _container.Resolve<EntitiesLifeContext>();
+            _brainsContext = _container.Resolve<AIBrainsContext>();
 
             _gameplayController.Initialize(_container);
 
@@ -46,8 +49,9 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
             if (_isRunning == false)
                 return;
 
-            _gameplayController.UpdateInput();
+            _gameplayController.UpdateDemo();
 
+            _brainsContext.Update(Time.deltaTime);
             _entitiesLifeContext.Update(Time.deltaTime);
         }
 

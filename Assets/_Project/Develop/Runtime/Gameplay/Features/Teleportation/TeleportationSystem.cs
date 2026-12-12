@@ -11,6 +11,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.Teleportation
     {
         private Rigidbody _rigidbody;
 
+        private ReactiveVariable<Vector3> _teleportOffset;
+
         private ReactiveVariable<float> _currentEnergy;
         private ReactiveVariable<float> _teleportRadius;
         private ReactiveVariable<float> _teleportEnergyCost;
@@ -23,6 +25,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.Teleportation
         public void OnInit(Entity entity)
         {
             _rigidbody = entity.Rigidbody;
+
+            _teleportOffset = entity.TeleportOffset;
 
             _currentEnergy = entity.CurrentEnergy;
             _teleportRadius = entity.TeleportRadius;
@@ -45,11 +49,15 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.Teleportation
             if (_canTeleport.Evaluate() == false)
                 return;
 
-            Vector2 offset =
-                UnityEngine.Random.insideUnitCircle * _teleportRadius.Value;
+            Vector3 offset = _teleportOffset.Value;
 
-            Vector3 destination = _rigidbody.position
-                + new Vector3(offset.x, 0, offset.y);
+            offset.y = 0;
+
+            offset = Vector3.ClampMagnitude(
+                offset,
+                _teleportRadius.Value);
+
+            Vector3 destination = _rigidbody.position + offset;
 
             _rigidbody.position = destination;
 
